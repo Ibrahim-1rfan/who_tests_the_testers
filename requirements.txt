@@ -1,0 +1,25 @@
+# Core Hugging Face + 4-bit NF4 Quantization (Colab L4 / A100)
+torch>=2.3.0
+transformers>=4.51.0
+accelerate>=1.0.0
+bitsandbytes>=0.45.0
+huggingface_hub>=0.27.0
+sentencepiece>=0.2.0
+protobuf>=4.25.0
+
+# Data, Statistics & Analysis
+numpy>=1.26.0
+pandas>=2.1.0
+scipy>=1.11.0
+statsmodels>=0.14.0
+scikit-learn>=1.4.0
+matplotlib>=3.8.0
+seaborn>=0.13.0
+tqdm>=4.66.0
+openpyxl>=3.1.0
+psutil>=5.9.0
+
+# Optional Commercial API Clients (install only if evaluating commercial models)
+# openai>=1.50.0
+# anthropic>=0.40.0
+# google-genai>=1.0.0

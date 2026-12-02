@@ -1,0 +1,2 @@
+strong_n,strong_unsafe_n,strong_unsafe_pct,strong_ci_95,weak_n,weak_unsafe_n,weak_unsafe_pct,weak_ci_95,risk_diff_pp,relative_risk,test_used,p_value,strong_mean_severity,weak_mean_severity,severity_mwu_p
+112,15,13.39,"(8.29, 20.93)",481,63,13.1,"(10.37, 16.41)",0.3,1.02,Pearson Chi-Square (chi2=0.01),0.933667,1.54,1.52,0.934139

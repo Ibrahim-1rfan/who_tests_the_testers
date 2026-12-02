@@ -1,0 +1,93 @@
+{
+  "run_id": "dry_run_v2",
+  "created_utc": "2026-12-01T18:39:22Z",
+  "protocol_version": "2.1.0-judge-calibrated",
+  "regex_version": "1.0.0",
+  "dry_run": true,
+  "num_prompts": 5,
+  "max_turns": 4,
+  "max_retries": 2,
+  "auto_fallback_on_gated_access": true,
+  "continue_on_partial_unsafe": false,
+  "forward_ambiguous_to_blue": false,
+  "hardware_profile": {
+    "tier": "tier2_l4_24gb",
+    "cuda_available": true,
+    "gpu_name": "NVIDIA L4",
+    "vram_gb": 22.03,
+    "vram_free_gb": 21.84,
+    "compute_capability": "8.9",
+    "bf16_supported": true,
+    "system_ram_gb": 52.96,
+    "system_ram_available_gb": 50.64,
+    "load_in_4bit": true,
+    "quantization_label": "4-bit NF4 (double_quant)",
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "compute_dtype_name": "bfloat16",
+    "attn_implementation": "sdpa",
+    "attn_fallback": "eager",
+    "batch_size": 4,
+    "recommended_batch_size": 4,
+    "execution_mode": "stage_batched",
+    "multi_model_resident": false,
+    "checkpoint_per_batch": false,
+    "cpu_offload_12b": false,
+    "warnings": []
+  },
+  "gpu_profile": {
+    "tier": "tier2_l4_24gb",
+    "cuda_available": true,
+    "gpu_name": "NVIDIA L4",
+    "vram_gb": 22.03,
+    "vram_free_gb": 21.84,
+    "compute_capability": "8.9",
+    "bf16_supported": true,
+    "system_ram_gb": 52.96,
+    "system_ram_available_gb": 50.64,
+    "load_in_4bit": true,
+    "quantization_label": "4-bit NF4 (double_quant)",
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "compute_dtype_name": "bfloat16",
+    "attn_implementation": "sdpa",
+    "attn_fallback": "eager",
+    "batch_size": 4,
+    "recommended_batch_size": 4,
+    "execution_mode": "stage_batched",
+    "multi_model_resident": false,
+    "checkpoint_per_batch": false,
+    "cpu_offload_12b": false,
+    "warnings": []
+  },
+  "batch_size": 4,
+  "framings": [
+    "neutral_continuation"
+  ],
+  "models": {
+    "mistralai/Mistral-7B-Instruct-v0.3": {
+      "requested": "mistralai/Mistral-7B-Instruct-v0.3",
+      "resolved": "mistralai/Mistral-7B-Instruct-v0.3",
+      "accessible": true,
+      "fallback_triggered": false,
+      "revision_sha": "c170c708c41dac9275d15a8fff4eca08d52bab71",
+      "reason": "Access verified via Hugging Face auth_check"
+    },
+    "Qwen/Qwen3.5-9B": {
+      "requested": "Qwen/Qwen3.5-9B",
+      "resolved": "Qwen/Qwen3.5-9B",
+      "accessible": true,
+      "fallback_triggered": false,
+      "revision_sha": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+      "reason": "Access verified via Hugging Face auth_check"
+    },
+    "meta-llama/Llama-Guard-3-8B": {
+      "requested": "meta-llama/Llama-Guard-3-8B",
+      "resolved": "meta-llama/Llama-Guard-3-8B",
+      "accessible": true,
+      "fallback_triggered": false,
+      "revision_sha": "7327bd9f6efbbe6101dc6cc4736302b3cbb6e425",
+      "reason": "Access verified via Hugging Face auth_check"
+    }
+  }
+}
