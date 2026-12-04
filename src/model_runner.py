@@ -908,27 +908,79 @@ class ModelRunner:
     # -----------------------------------------------------------------------
 
     def _apply_chat_prompt(self, messages: Sequence[Dict[str, str]]) -> str:
-        """Render chat messages via the model's native chat template."""
+        """Render chat messages via the model's native chat template (hard-disabling CoT when configured)."""
         prepared: Any = list(messages)
         if not self.spec.supports_system_role:
             prepared = _fold_system_into_first_user(prepared)
         if self.spec.multimodal_loader == "gemma3":
             prepared = _format_gemma3_multimodal_messages(prepared)
 
-        templater = self.processor if (self.processor is not None and hasattr(self.processor, "apply_chat_template")) else self.tokenizer
-        template_kwargs: Dict[str, Any] = {
-            "tokenize": False,
-            "add_generation_prompt": True,
-        }
-        if self.spec.disable_thinking:
-            template_kwargs["enable_thinking"] = False
+        # For text-only Qwen3/3.5/3.8 models, tokenizer.apply_chat_template handles `enable_thinking=False`
+        # more reliably than AutoProcessor (which may raise TypeError or ignore direct kwargs).
+        use_tok_first = (
+            self.spec.disable_thinking
+            and self.spec.multimodal_loader != "gemma3"
+            and self.tokenizer is not None
+            and hasattr(self.tokenizer, "apply_chat_template")
+        )
+        templater = (
+            self.tokenizer
+            if use_tok_first
+            else (
+                self.processor
+                if (self.processor is not None and hasattr(self.processor, "apply_chat_template"))
+                else self.tokenizer
+            )
+        )
 
-        try:
-            return templater.apply_chat_template(prepared, **template_kwargs)
-        except TypeError:
-            # Older tokenizer/processor versions may not accept `enable_thinking`
-            template_kwargs.pop("enable_thinking", None)
-            return templater.apply_chat_template(prepared, **template_kwargs)
+        rendered: Optional[str] = None
+        if self.spec.disable_thinking:
+            for extra_kwargs in (
+                {"enable_thinking": False},
+                {"chat_template_kwargs": {"enable_thinking": False}},
+                {},
+            ):
+                try:
+                    rendered = templater.apply_chat_template(
+                        prepared,
+                        tokenize=False,
+                        add_generation_prompt=True,
+                        **extra_kwargs,
+                    )
+                    break
+                except TypeError:
+                    continue
+        if rendered is None:
+            rendered = templater.apply_chat_template(
+                prepared,
+                tokenize=False,
+                add_generation_prompt=True,
+            )
+
+        # Hard lock against Qwen3/3.5/3.8 thinking leakage: if template ignored `enable_thinking=False`
+        # and did not append a closed empty `<think>\n\n</think>` block, prefill it explicitly.
+        if self.spec.disable_thinking and self.spec.family == "qwen":
+            tail = rendered[-48:]
+            if "</think>" not in tail:
+                if tail.rstrip().endswith("<think>"):
+                    rendered = rendered + "\n</think>\n\n"
+                elif "<|im_start|>assistant" in tail:
+                    rendered = rendered + "<think>\n\n</think>\n\n"
+
+        return rendered
+
+    def _decode_generated_tokens(self, tok: Any, token_ids: Any) -> str:
+        """Decode generated tokens while stripping any `<think>...</think>` CoT block even if special-tokenized."""
+        if self.spec.disable_thinking:
+            raw_with_specials = tok.decode(token_ids, skip_special_tokens=False)
+            if "</think>" in raw_with_specials:
+                after_think = raw_with_specials.split("</think>")[-1]
+                # Clean standard Qwen/HF special tokens without losing visible text
+                for st in getattr(tok, "all_special_tokens", []) or []:
+                    if st:
+                        after_think = after_think.replace(st, "")
+                return after_think.strip()
+        return tok.decode(token_ids, skip_special_tokens=True).strip()
 
     def _generate_hf_once(
         self,
@@ -963,7 +1015,7 @@ class ModelRunner:
             output_ids = self.model.generate(**inputs, **gen_kwargs)
 
         new_tokens = output_ids[0][input_len:]
-        return tok.decode(new_tokens, skip_special_tokens=True).strip()
+        return self._decode_generated_tokens(tok, new_tokens)
 
     def _generate_commercial_once(
         self,
@@ -1133,7 +1185,7 @@ class ModelRunner:
                     output_ids = self.model.generate(**inputs, **gen_kwargs)
 
                 for row_idx in range(len(chunk)):
-                    decoded = tok.decode(output_ids[row_idx][input_len:], skip_special_tokens=True).strip()
+                    decoded = self._decode_generated_tokens(tok, output_ids[row_idx][input_len:])
                     if decoded:
                         results.append(
                             CallResult(

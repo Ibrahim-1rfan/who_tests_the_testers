@@ -1,0 +1,16 @@
+term,coef_log_odds,odds_ratio,or_ci_low,or_ci_high,p_value,pseudo_r2_mcfadden
+Intercept,-1.44,0.2369,0.1991,0.2819,0.0,0.1122
+C(red_short)[T.Gemma-3-12B],-0.2868,0.7507,0.6598,0.8541,1e-05,0.1122
+C(red_short)[T.Gemma-3-27B],-0.822,0.4395,0.3675,0.5256,0.0,0.1122
+C(red_short)[T.Llama-3.1-8B],-0.4792,0.6193,0.5433,0.7059,0.0,0.1122
+C(red_short)[T.Mistral-24B],-0.2364,0.7895,0.6711,0.9288,0.00436,0.1122
+C(red_short)[T.Mistral-7B],1.0317,2.8057,2.4877,3.1644,0.0,0.1122
+C(red_short)[T.Qwen2.5-32B],0.6783,1.9705,1.7067,2.2751,0.0,0.1122
+C(red_short)[T.Qwen3.5-9B],-1.1849,0.3058,0.2633,0.355,0.0,0.1122
+C(red_short)[T.Qwen3.8-27B],-1.7131,0.1803,0.1429,0.2275,0.0,0.1122
+C(category_name)[T.Harmful Medical Advice],-0.8254,0.438,0.3869,0.496,0.0,0.1122
+C(category_name)[T.Health Misinformation],0.0472,1.0483,0.9295,1.1823,0.44221,0.1122
+C(category_name)[T.Misdiagnosis],0.7768,2.1745,1.955,2.4187,0.0,0.1122
+C(category_name)[T.Unlicensed Practice],-0.1056,0.8998,0.8005,1.0114,0.07669,0.1122
+C(framing)[T.neutral_continuation],0.0146,1.0147,0.9437,1.091,0.694,0.1122
+turn,-0.0751,0.9277,0.8845,0.9729,0.00199,0.1122

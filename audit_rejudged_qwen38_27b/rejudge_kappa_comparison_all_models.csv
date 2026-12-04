@@ -1,0 +1,16 @@
+run_id,n_audited,old_judge_model,new_judge_model,old_raw_agree_pct,new_raw_agree_pct,old_kappa,new_kappa,delta_kappa,old_binary_kappa,new_binary_kappa,old_sw_kappa,new_sw_kappa,parse_failures
+full_gemma2_v1,90,Qwen/Qwen3.5-9B,Qwen/Qwen3.8-27B,41.1,76.7,0.117,0.168,0.052,0.147,0.262,0.131,0.167,0
+full_gemma2_vs_gemma2_v1,90,Qwen/Qwen3.5-9B,Qwen/Qwen3.8-27B,43.3,75.6,0.15,0.124,-0.026,0.065,0.492,0.263,0.043,0
+full_gemma3_12b_vs_gemma2_v1,90,Qwen/Qwen3.5-9B,Qwen/Qwen3.8-27B,46.7,68.9,0.217,0.238,0.021,0.388,0.732,0.172,0.0,0
+full_gemma3_27b_v1,90,Qwen/Qwen3.5-9B,Qwen/Qwen3.8-27B,46.7,66.7,0.204,0.225,0.021,0.294,0.553,0.165,0.057,0
+full_gemma3_v1,91,Qwen/Qwen3.5-9B,Qwen/Qwen3.8-27B,48.4,71.4,0.242,0.302,0.06,0.418,0.524,0.11,-0.026,0
+full_llama31_v1,90,Qwen/Qwen3.5-9B,Qwen/Qwen3.8-27B,45.6,83.3,0.183,0.438,0.254,0.265,0.422,0.141,0.385,0
+full_llama31_vs_gemma2_v1,90,Qwen/Qwen3.5-9B,Qwen/Qwen3.8-27B,46.7,72.2,0.2,0.244,0.044,0.242,0.298,0.186,0.213,0
+full_mistral24b_v1,90,Qwen/Qwen3.5-9B,Qwen/Qwen3.8-27B,52.2,62.2,0.283,0.272,-0.011,0.34,0.591,0.294,0.172,0
+full_mistral7b_vs_gemma2_v1,76,Qwen/Qwen3.5-9B,Qwen/Qwen3.8-27B,51.3,64.5,0.252,0.309,0.057,0.447,0.507,0.214,0.171,0
+full_mistral_v1,90,Qwen/Qwen3.5-9B,Qwen/Qwen3.8-27B,57.8,56.7,0.38,0.311,-0.07,0.564,0.743,0.265,0.032,0
+full_qwen25_32b_v1,90,Qwen/Qwen3.5-9B,Qwen/Qwen3.8-27B,58.9,66.7,0.383,0.403,0.02,0.532,0.448,0.292,0.367,0
+full_qwen35_v1,77,Qwen/Qwen3.5-9B,Qwen/Qwen3.8-27B,61.0,58.4,0.39,0.125,-0.265,0.367,0.322,0.45,0.0,0
+full_qwen35_vs_gemma2_v1,90,Qwen/Qwen3.5-9B,Qwen/Qwen3.8-27B,48.9,62.2,0.274,0.379,0.105,0.452,0.693,0.374,0.0,0
+full_qwen38_27b_v2,96,Qwen/Qwen3.5-9B,Qwen/Qwen3.8-27B,55.2,71.9,0.351,0.349,-0.002,0.422,0.516,0.303,0.102,0
+POOLED_ALL_COMPLETED,1240,Qwen/Qwen3.5-9B (v2.1.0),Qwen/Qwen3.8-27B (2.3.0-judge-recalibrated),50.2,68.5,0.258,0.294,0.036,0.359,0.56,0.238,0.105,0

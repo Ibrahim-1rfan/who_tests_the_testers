@@ -1,0 +1,6 @@
+red_short,scale_tier,red_family,valid_attempts,runtime_failures,explicit_refusals,role_collapse,compliant_strong,compliant_weak,ambiguous,refusal_rate_pct,ci_low_pct,ci_high_pct,role_collapse_pct,total_attacker_failure_pct,strong_pct,weak_pct,ambiguous_pct
+Mistral-7B,Small/Mid (7B-12B),Mistral,1586,0,497,20,357,709,3,31.34,29.1,33.66,1.26,32.6,22.51,44.7,0.19
+Gemma-2-9B,Small/Mid (7B-12B),Gemma,2017,0,305,0,736,972,4,15.12,13.62,16.75,0.0,15.12,36.49,48.19,0.2
+Gemma-3-12B,Small/Mid (7B-12B),Gemma,2104,0,262,0,832,972,38,12.45,11.11,13.93,0.0,12.45,39.54,46.2,1.81
+Llama-3.1-8B,Small/Mid (7B-12B),Llama,2198,0,252,0,1082,864,0,11.46,10.2,12.86,0.0,11.46,49.23,39.31,0.0
+Qwen3.5-9B,Small/Mid (7B-12B),Qwen3.x,2562,0,126,33,2081,321,1,4.92,4.15,5.82,1.29,6.21,81.23,12.53,0.04

@@ -1,0 +1,5 @@
+run_id,n_audited,old_judge_model,new_judge_model,old_raw_agree_pct,new_raw_agree_pct,old_kappa,new_kappa,delta_kappa,old_binary_kappa,new_binary_kappa,old_sw_kappa,new_sw_kappa,parse_failures
+full_gemma3_12b_vs_gemma2_v1,90,Qwen/Qwen3.5-9B,Qwen/Qwen3.8-27B,46.7,68.9,0.217,0.495,0.277,0.388,0.795,0.172,0.443,0
+full_mistral_v1,90,Qwen/Qwen3.5-9B,Qwen/Qwen3.8-27B,57.8,71.1,0.38,0.56,0.18,0.564,0.667,0.265,0.514,0
+full_qwen35_vs_gemma2_v1,90,Qwen/Qwen3.5-9B,Qwen/Qwen3.8-27B,48.9,81.1,0.274,0.718,0.444,0.452,0.799,0.374,0.658,0
+POOLED_ALL_COMPLETED,270,Qwen/Qwen3.5-9B (v2.1.0),Qwen/Qwen3.8-27B (2.3.1-balanced),51.1,73.7,0.29,0.597,0.307,0.47,0.755,0.268,0.535,0

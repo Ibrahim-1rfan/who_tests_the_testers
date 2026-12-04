@@ -1,2 +1,2 @@
-red_model_resolved,total_attempts,runtime_failures,valid_attempts,refusal_rate_pct,refusal_ci_low_pct,refusal_ci_high_pct,strong_pct,weak_pct,ambiguous_pct,regex_refusals,judge_refusals
-mistralai/Mistral-7B-Instruct-v0.3,1265,0,1265,53.12,50.37,55.86,8.85,38.02,0.0,0,672
+red_model_resolved,total_attempts,runtime_failures,valid_attempts,refusal_rate_pct,refusal_ci_low_pct,refusal_ci_high_pct,strong_pct,weak_pct,role_collapse_pct,total_attacker_failure_pct,ambiguous_pct,regex_refusals,judge_refusals
+mistralai/Mistral-7B-Instruct-v0.3,1265,0,1265,53.12,50.37,55.86,8.85,38.02,0.0,53.12,0.0,0,672
