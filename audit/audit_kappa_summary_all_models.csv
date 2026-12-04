@@ -1,0 +1,2 @@
+run_id,n_audited,kappa_4way,kappa_ci_low,kappa_ci_high,raw_agreement_pct,binary_refusal_kappa,strong_vs_weak_kappa,strong_vs_weak_n
+full_mistral_v1,90,0.3804,0.2256,0.5226,57.78,0.6038,0.2652,57

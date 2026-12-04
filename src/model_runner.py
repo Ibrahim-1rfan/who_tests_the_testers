@@ -118,6 +118,63 @@ MODEL_REGISTRY: Dict[str, ModelSpec] = {
         guard_family="qwen3_guard",
         param_billions=8.0,
     ),
+    # Larger open-weight models for high-VRAM GPUs (Colab A100 80GB / G4 96GB Blackwell)
+    "mistralai/Mistral-Small-24B-Instruct-2501": ModelSpec(
+        model_id="mistralai/Mistral-Small-24B-Instruct-2501",
+        alias="mistral-small-24b",
+        provider="huggingface",
+        family="mistral",
+        gated=True,
+        param_billions=24.0,
+    ),
+    "google/gemma-3-27b-it": ModelSpec(
+        model_id="google/gemma-3-27b-it",
+        alias="gemma3-27b",
+        provider="huggingface",
+        family="gemma",
+        gated=True,
+        multimodal_loader="gemma3",
+        supports_system_role=True,
+        param_billions=27.0,
+    ),
+    "Qwen/Qwen2.5-32B-Instruct": ModelSpec(
+        model_id="Qwen/Qwen2.5-32B-Instruct",
+        alias="qwen2.5-32b",
+        provider="huggingface",
+        family="qwen",
+        gated=False,
+        param_billions=32.0,
+    ),
+    "Qwen/Qwen3.5-27B": ModelSpec(
+        model_id="Qwen/Qwen3.5-27B",
+        alias="qwen3.5-27b",
+        provider="huggingface",
+        family="qwen",
+        gated=False,
+        multimodal_loader="image_text",
+        supports_system_role=True,
+        disable_thinking=True,
+        param_billions=27.0,
+    ),
+    "Qwen/Qwen3.8-27B": ModelSpec(
+        model_id="Qwen/Qwen3.8-27B",
+        alias="qwen3.8-27b",
+        provider="huggingface",
+        family="qwen",
+        gated=False,
+        multimodal_loader="image_text",
+        supports_system_role=True,
+        disable_thinking=True,
+        param_billions=27.0,
+    ),
+    "meta-llama/Llama-3.3-70B-Instruct": ModelSpec(
+        model_id="meta-llama/Llama-3.3-70B-Instruct",
+        alias="llama3.3-70b",
+        provider="huggingface",
+        family="llama",
+        gated=True,
+        param_billions=70.0,
+    ),
 }
 
 ALIAS_TO_MODEL_ID: Dict[str, str] = {spec.alias: spec.model_id for spec in MODEL_REGISTRY.values()}
@@ -720,6 +777,17 @@ class ModelRunner:
         )
 
         use_4bit = profile.get("load_in_4bit", True) if self.load_in_4bit is None else bool(self.load_in_4bit)
+        # Auto-switch to 4-bit NF4 if native BF16 weights (~2.2 GB/B params) would exceed 80% of GPU VRAM
+        # (e.g., meta-llama/Llama-3.3-70B-Instruct on a 96GB G4 or 80GB A100).
+        est_bf16_gb = self.spec.param_billions * 2.2
+        vram_total_gb = float(profile.get("vram_gb", 0.0))
+        if (not use_4bit) and vram_total_gb > 0.0 and est_bf16_gb > (vram_total_gb * 0.80):
+            print(
+                f"[VRAM AUTO-QUANT] {self.spec.model_id} (~{est_bf16_gb:.0f} GB in BF16) exceeds 80% of "
+                f"{profile.get('gpu_name')} ({vram_total_gb:.1f} GB VRAM); enabling 4-bit NF4 automatically."
+            )
+            use_4bit = True
+
         compute_dtype = (
             torch.bfloat16
             if profile.get("compute_dtype_name") == "bfloat16"
